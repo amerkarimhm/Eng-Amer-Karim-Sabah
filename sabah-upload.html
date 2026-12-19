@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صباح — طقس أربع دقايق قبل ما تبدأ يومك | Eng Amer Karim · AK125</title>
+<meta name="description" content="صباح: طقس صغير في أول اليوم — تنفّس، ميّة، ونيّة مكتوبة. مؤقت حقيقي، ونية اليوم بتتحفظ عندك مع سلسلة الأيام.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarim114-hab",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#33241c; --dim:#8b6f5c; --sun:#f0a35e; --rose:#e58d86; --sky:#f6e2c8;
+    --card:rgba(255,255,255,.62); --line:rgba(51,36,28,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(760px 420px at 88% 0%, rgba(240,163,94,.30), transparent 62%),
+      radial-gradient(680px 420px at 4% 100%, rgba(229,141,134,.22), transparent 60%),
+      linear-gradient(180deg,#fbead2 0%, #f6dcc0 55%, #f2cfae 100%);
+    color:var(--ink); min-height:100vh;
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:#b5652f; text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.site{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:13px clamp(14px,4vw,42px);
+    border-bottom:1px solid var(--line); background:rgba(251,234,210,.86); backdrop-filter:blur(8px);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-size:15px}
+  .brand .seal{
+    width:30px;height:30px;border-radius:50%; display:grid; place-items:center;
+    background:radial-gradient(circle at 34% 30%, #ffd7a6, #e08a4a 78%); color:#3a2412; font-weight:800; font-size:12px;
+  }
+  nav.top{display:flex; gap:4px; flex-wrap:wrap}
+  nav.top a{font-size:13px; color:var(--dim); padding:6px 10px; border-radius:8px}
+  nav.top a:hover{color:var(--ink); background:rgba(240,163,94,.16); text-decoration:none}
+
+  .scene-wrap{padding:clamp(10px,2vw,18px) clamp(10px,3vw,30px) 0}
+  #scene{width:100%; height:clamp(150px,21vw,205px); display:block; border-radius:14px; border:1px solid var(--line)}
+  .scene-cap{display:flex; justify-content:space-between; gap:12px; padding:8px 4px 0; font-size:12.5px; color:var(--dim)}
+
+  main{max-width:940px; margin:0 auto; padding:0 clamp(12px,3vw,24px) 60px}
+  .hero{padding:clamp(18px,4vw,32px) 0 4px; text-align:center}
+  h1{font-size:clamp(30px,5.8vw,52px); margin:0 0 10px; font-weight:800; color:#c2662c; letter-spacing:.5px}
+  .hero p{margin:0 auto; max-width:620px; color:var(--dim); font-size:clamp(14px,2.1vw,16.5px); line-height:1.95}
+
+  .panel{margin-top:18px; padding:clamp(14px,2.6vw,22px); border:1px solid var(--line); border-radius:16px; background:var(--card)}
+  .panel h2{font-size:13.5px; margin:0 0 10px; color:#b5652f; letter-spacing:.3px}
+  .row{display:flex; flex-wrap:wrap; gap:7px}
+  .chip{cursor:pointer; font-family:inherit; font-size:13.5px; padding:8px 14px; border-radius:999px;
+        border:1px solid var(--line); background:rgba(255,255,255,.7); color:var(--ink)}
+  .chip:hover{background:#fff}
+  .chip[aria-pressed="true"]{background:linear-gradient(180deg,#ffc18c,#e8975a); color:#3a2412; border-color:#c97b3e; font-weight:700}
+  .btn{cursor:pointer; font-family:inherit; font-size:15px; font-weight:700; padding:11px 22px; border-radius:12px;
+       border:1px solid #c97b3e; color:#3a2412; background:linear-gradient(180deg,#ffd0a2,#eda466)}
+  .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line); font-weight:500; font-size:13px; padding:8px 13px}
+
+  .stage{margin-top:18px; display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center}
+  @media (max-width:720px){ .stage{grid-template-columns:1fr; justify-items:center; text-align:center} }
+  #ring{width:180px; height:180px; display:block}
+  .stepname{font-size:clamp(20px,3.4vw,26px); font-weight:800; color:#a8551f}
+  .stepdesc{font-size:14px; color:var(--dim); line-height:1.9; margin-top:6px}
+  .steps{margin-top:14px; display:flex; gap:8px; flex-wrap:wrap}
+  .pill{font-size:12px; padding:5px 11px; border-radius:999px; border:1px solid var(--line); color:var(--dim)}
+  .pill.active{background:rgba(240,163,94,.25); color:#8a4515; border-color:rgba(201,123,62,.6); font-weight:700}
+  .pill.done{background:rgba(107,160,120,.18); color:#3f6b4a; border-color:rgba(107,160,120,.5)}
+
+  .intent{margin-top:16px}
+  input[type=text]{width:100%; font-family:inherit; font-size:15px; color:var(--ink); background:rgba(255,255,255,.85);
+    border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  input[type=text]:focus{outline:2px solid rgba(201,123,62,.5); outline-offset:1px}
+
+  .history{margin-top:24px}
+  .history h2{font-size:16px; color:#b5652f; margin:0 0 10px}
+  .hrow{display:flex; justify-content:space-between; gap:12px; padding:10px 14px; border:1px solid var(--line);
+        border-radius:10px; background:rgba(255,255,255,.55); font-size:13.5px; margin-bottom:8px}
+  .hrow .d{color:var(--dim); font-family:ui-monospace,monospace; font-size:12px}
+  .empty{color:var(--dim); font-size:13.5px}
+
+  section.about{margin-top:30px}
+  section.about h2{font-size:17px; color:#b5652f; margin:0 0 10px}
+  section.about p{color:var(--dim); line-height:1.95; font-size:14.5px; margin:0 0 10px}
+  .grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:14px}
+  .card{padding:15px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.55)}
+  .card b{display:block; margin-bottom:6px; font-size:14px}
+  .card span{color:var(--dim); font-size:13px; line-height:1.85}
+
+  footer.site{
+    border-top:1px solid var(--line); padding:22px clamp(14px,4vw,42px);
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;
+    color:var(--dim); font-size:13px;
+  }
+  footer.site .links{display:flex; gap:14px; flex-wrap:wrap}
+  .toast{position:fixed; inset-inline:0; bottom:20px; margin:auto; width:max-content; max-width:90vw;
+    padding:10px 18px; border-radius:999px; font-size:14px; z-index:60; pointer-events:none;
+    background:rgba(58,36,18,.94); color:#fdf3e6; opacity:0; transform:translateY(10px); transition:.25s}
+  .toast.on{opacity:1; transform:none}
+  @media (max-width:560px){ .brand .txt{display:none} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">
+    <div class="seal">AK</div>
+    <span class="txt">Eng Amer Karim · AK125</span>
+    <span style="color:#b5652f; font-weight:700">صباح</span>
+  </div>
+  <nav class="top">
+    <a href="#ritual">الطقس</a>
+    <a href="#history">أيامك</a>
+    <a href="#about">عن المشروع</a>
+  </nav>
+</header>
+
+<div class="scene-wrap">
+  <canvas id="scene" aria-label="مشهد: شروق شمس ورا سطوح بيوت، وفنجان قهوة بينور على الشباك"></canvas>
+  <div class="scene-cap">
+    <span>شروق ورا السطوح، وفنجان على الشباك — أول أربع دقايق في اليوم</span>
+    <span id="clock">—</span>
+  </div>
+</div>
+
+<main>
+  <div class="hero">
+    <h1>صباح</h1>
+    <p>طقس صغير قبل ما تبدأ يومك: دقيقة تنفّس، دقيقة ميّة، ودقيقة نيّة مكتوبة. مؤقت حقيقي بيعد، ونيّتك بتتحفظ عندك مع سلسلة أيامك.</p>
+  </div>
+
+  <section class="panel" id="ritual">
+    <h2>1) اختار الطول</h2>
+    <div class="row" id="durations"></div>
+
+    <div class="stage">
+      <canvas id="ring" width="360" height="360" aria-label="مؤقت الطقس"></canvas>
+      <div>
+        <div class="stepname" id="stepName">جاهز تبدأ؟</div>
+        <div class="stepdesc" id="stepDesc">دوس «ابدأ الطقس» — التنفّس الأول، وبعده الميّة، وبعده نيّة اليوم.</div>
+        <div class="steps" id="steps"></div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn" id="startBtn">ابدأ الطقس</button>
+          <button class="btn ghost" id="skipBtn">الخطوة اللي بعدها</button>
+          <button class="btn ghost" id="soundBtn" aria-pressed="true">الصوت: مفتوح</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="intent">
+      <h2 style="margin-top:18px">2) نيّة النهاردة</h2>
+      <input type="text" id="intentText" placeholder="اكتب نيّة واحدة صغيرة للنهاردة…" autocomplete="off">
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="saveBtn">احفظ النيّة</button>
+        <button class="btn ghost" id="copyBtn">انسخ النيّة</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="history" id="history">
+    <h2>أيامك</h2>
+    <div id="historyList"><div class="empty">لسه مفيش أيام محفوظة — أول نيّة هتتحفظ هنا.</div></div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>عن صباح</h2>
+    <p>صباح مش منبّه ولا عدّاد: هو طقس متسلسل بمؤقت حقيقي (دقيقة تنفّس، دقيقة ميّة، دقيقة نيّة — أو الضعف لو اخترت 6 دقايق). دايرة المؤقت بتتحرك مع الوقت الفعلي، وكل خطوة ليها نغمة. نيّة اليوم بتتحفظ في المتصفح مع التاريخ، والصفحة بتحسب سلسلة الأيام اللي كتبت فيها نيّة.</p>
+    <div class="grid3">
+      <div class="card"><b>مؤقت حقيقي</b><span>بيعد بالثانية، مش حركة شكل بس.</span></div>
+      <div class="card"><b>خطوات متسلسلة</b><span>تنفّس ← ميّة ← نيّة، وبعدها خلصت.</span></div>
+      <div class="card"><b>سلسلة أيام</b><span>بتشوف آخر نيّاتك وتواريخها في «أيامك».</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div>Eng Amer Karim · AK125</div>
+  <div class="links">
+    <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+    <a href="https://github.com/amerkarim114-hab" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/amer_karim181/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var KEY = "sabah-ritual-v1";
+  var STEPS = [
+    { id:"breath", name:"تنفّس", desc:"شهيق 4 ثواني، حبس 4، زفير 4 — والدايرة بتكبر وتصغر معاك." },
+    { id:"water",  name:"ميّة",   desc:"اشرب كوباية ميّة بهدوء. جسمك بيصحى قبل دماغك." },
+    { id:"intent", name:"نيّة",   desc:"اكتب تحت نيّة واحدة صغيرة للنهاردة — حاجة واحدة بس." }
+  ];
+  var DURATIONS = [ {n:"دقيقتين", per:40}, {n:"4 دقايق", per:80}, {n:"6 دقايق", per:120} ];
+
+  var state = {
+    dur: 1,            /* index in DURATIONS */
+    running: false,
+    step: -1,
+    left: 0,
+    total: 0,
+    finished: false
+  };
+  var timer = null;
+  var soundOn = true;
+
+  var ring = document.getElementById("ring");
+  var rctx = ring.getContext("2d");
+  var elToast = document.getElementById("toast");
+
+  function toast(t){
+    elToast.textContent = t;
+    elToast.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ elToast.classList.remove("on"); }, 1700);
+  }
+  var actx = null;
+  function beep(f, d, type){
+    if (!soundOn) return;
+    try{
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "sine"; o.frequency.value = f || 560;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.08, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (d || 0.4));
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + (d || 0.42));
+    }catch(e){}
+  }
+
+  function dateKey(d){
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  }
+  function loadHistory(){
+    try{ return JSON.parse(localStorage.getItem(KEY) || "[]"); }catch(e){ return []; }
+  }
+  function saveHistory(list){
+    try{ localStorage.setItem(KEY, JSON.stringify(list)); }catch(e){}
+  }
+
+  function drawRing(){
+    var W = ring.width, H = ring.height, cx = W/2, cy = H/2, r = W*0.36;
+    rctx.clearRect(0, 0, W, H);
+
+    rctx.beginPath(); rctx.arc(cx, cy, r, 0, Math.PI*2);
+    rctx.fillStyle = "rgba(255,255,255,0.55)"; rctx.fill();
+
+    rctx.lineWidth = 16;
+    rctx.strokeStyle = "rgba(51,36,28,0.10)";
+    rctx.beginPath(); rctx.arc(cx, cy, r, 0, Math.PI*2); rctx.stroke();
+
+    var frac = state.total > 0 ? Math.max(0, Math.min(1, state.left / state.total)) : 1;
+    var start = -Math.PI/2;
+    var end = start + (Math.PI*2) * frac;
+    var grad = rctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, "#f0a35e"); grad.addColorStop(1, "#e58d86");
+    rctx.strokeStyle = grad;
+    rctx.lineCap = "round";
+    rctx.beginPath(); rctx.arc(cx, cy, r, start, end); rctx.stroke();
+
+    /* breathing pulse dot */
+    if (state.running && STEPS[state.step] && STEPS[state.step].id === "breath"){
+      var ph = (Date.now() % 8000) / 8000;
+      var pulse = 0.55 + 0.45 * Math.sin(ph * Math.PI * 2);
+      rctx.beginPath(); rctx.arc(cx, cy, r*0.42*pulse + 8, 0, Math.PI*2);
+      rctx.fillStyle = "rgba(240,163,94,0.22)"; rctx.fill();
+    }
+
+    rctx.fillStyle = "#3a2412";
+    rctx.font = "800 40px ui-monospace, monospace";
+    rctx.textAlign = "center"; rctx.textBaseline = "middle";
+    var label = state.finished ? "خلصت" : (state.running ? fmt(state.left) : fmt(DURATIONS[state.dur].per));
+    rctx.fillText(label, cx, cy - 6);
+    rctx.font = "600 13px 'Segoe UI', Tahoma, sans-serif";
+    rctx.fillStyle = "rgba(51,36,28,0.5)";
+    rctx.fillText("Eng Amer Karim · AK125", cx, cy + 34);
+  }
+  function fmt(sec){
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec/60), s = sec % 60;
+    return m + ":" + String(s).padStart(2,"0");
+  }
+
+  function renderSteps(){
+    var box = document.getElementById("steps");
+    box.innerHTML = "";
+    STEPS.forEach(function(st, i){
+      var p = document.createElement("span");
+      p.className = "pill" + (state.step === i ? " active" : "") + (state.step > i ? " done" : "");
+      p.textContent = (i+1) + " · " + st.name;
+      box.appendChild(p);
+    });
+  }
+
+  function renderStep(){
+    var st = STEPS[state.step];
+    document.getElementById("stepName").textContent = st ? ("الخطوة " + (state.step+1) + ": " + st.name) : (state.finished ? "خلصت — يومك بدأ" : "جاهز تبدأ؟");
+    document.getElementById("stepDesc").textContent = st ? st.desc :
+      (state.finished ? "نيّتك محفوظة في «أيامك». اشرب حاجة سخنة وابدأ." : "دوس «ابدأ الطقس» — التنفّس الأول، وبعده الميّة، وبعده نيّة اليوم.");
+    renderSteps();
+  }
+
+  function tick(){
+    if (!state.running) return;
+    state.left -= 1;
+    if (state.left <= 0){
+      nextStep(true);
+    }
+    drawRing();
+  }
+
+  function nextStep(auto){
+    state.step += 1;
+    if (state.step >= STEPS.length){
+      stop(true);
+      return;
+    }
+    state.total = DURATIONS[state.dur].per;
+    state.left = state.total;
+    renderStep();
+    drawRing();
+    if (auto) beep(760, 0.35, "triangle");
+  }
+
+  function start(){
+    clearInterval(timer);
+    state.running = true;
+    state.finished = false;
+    state.step = -1;
+    nextStep(false);
+    timer = setInterval(tick, 1000);
+    beep(620, 0.3);
+    document.getElementById("startBtn").textContent = "من الأول";
+  }
+
+  function stop(done){
+    clearInterval(timer);
+    timer = null;
+    state.running = false;
+    state.finished = !!done;
+    if (done){
+      state.step = STEPS.length;
+      state.left = 0;
+      beep(880, 0.5, "sine");
+      setTimeout(function(){ beep(1040, 0.5); }, 260);
+      toast("خلصت الطقس — اكتب نيّة النهاردة");
+      document.getElementById("intentText").focus();
+    }
+    renderStep();
+    drawRing();
+  }
+
+  DURATIONS.forEach(function(d, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = d.n + " (" + fmt(d.per) + ")";
+    b.setAttribute("aria-pressed", String(i === state.dur));
+    b.addEventListener("click", function(){
+      state.dur = i;
+      if (!state.running){
+        state.total = DURATIONS[i].per;
+        state.left = state.total;
+        drawRing();
+      }
+      Array.prototype.forEach.call(document.getElementById("durations").children, function(c){
+        c.setAttribute("aria-pressed", String(c === b));
+      });
+      beep(520, 0.14);
+    });
+    document.getElementById("durations").appendChild(b);
+  });
+
+  document.getElementById("startBtn").addEventListener("click", start);
+  document.getElementById("skipBtn").addEventListener("click", function(){
+    if (!state.running && !state.finished){ start(); return; }
+    if (state.finished){ start(); return; }
+    nextStep(true);
+  });
+
+  document.getElementById("saveBtn").addEventListener("click", function(){
+    var inp = document.getElementById("intentText");
+    var t = (inp.value || "").trim();
+    if (!t){ toast("اكتب النيّة الأول"); return; }
+    var list = loadHistory();
+    var today = dateKey(new Date());
+    var idx = -1;
+    for (var i = 0; i < list.length; i++){ if (list[i].date === today){ idx = i; break; } }
+    if (idx > -1) list[idx].text = t;
+    else list.unshift({ date: today, text: t });
+    saveHistory(list);
+    renderHistory();
+    inp.value = "";
+    beep(720, 0.22);
+    toast("النيّة اتحفظت");
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var inp = document.getElementById("intentText");
+    var t = (inp.value || "").trim();
+    if (!t){
+      var list = loadHistory();
+      if (!list.length){ toast("مفيش نيّة تنسخها"); return; }
+      t = list[0].text;
+    }
+    var txt = "صباح — Eng Amer Karim · AK125\nنيّة النهاردة: " + t;
+    function ok(){ toast("اتنسخت"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok, function(){ fb(txt, ok); });
+    } else fb(txt, ok);
+  });
+  function fb(txt, ok){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); ok(); }catch(e){ toast("مش قادر ينسخ من المتصفح ده"); }
+    document.body.removeChild(ta);
+  }
+
+  var sBtn = document.getElementById("soundBtn");
+  sBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    sBtn.textContent = "الصوت: " + (soundOn ? "مفتوح" : "مقفول");
+    sBtn.setAttribute("aria-pressed", String(soundOn));
+    if (soundOn) beep(660, 0.14);
+  });
+
+  function renderHistory(){
+    var list = loadHistory();
+    var box = document.getElementById("historyList");
+    if (!list.length){
+      box.innerHTML = '<div class="empty">لسه مفيش أيام محفوظة — أول نيّة هتتحفظ هنا.</div>';
+      return;
+    }
+    box.innerHTML = "";
+    list.slice(0, 12).forEach(function(item){
+      var row = document.createElement("div");
+      row.className = "hrow";
+      var t = document.createElement("span"); t.textContent = item.text;
+      var d = document.createElement("span"); d.className = "d"; d.textContent = item.date;
+      row.appendChild(t); row.appendChild(d);
+      box.appendChild(row);
+    });
+  }
+
+  function tickClock(){
+    var d = new Date();
+    document.getElementById("clock").textContent =
+      String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  }
+  tickClock(); setInterval(tickClock, 20000);
+
+  /* ---------- scene: sunrise ---------- */
+  var cv = document.getElementById("scene");
+  var ctx = cv.getContext("2d");
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var raf = 0, t0 = performance.now();
+
+  function size(){
+    var r = cv.getBoundingClientRect();
+    W = Math.max(320, Math.round(r.width));
+    H = Math.max(140, Math.round(r.height));
+    cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.direction = "ltr";
+  }
+
+  function draw(now){
+    var t = (now - t0)/1000;
+    ctx.clearRect(0,0,W,H);
+
+    var sky = ctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,"#f7c98f"); sky.addColorStop(0.45,"#f3a877"); sky.addColorStop(1,"#e78a72");
+    ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
+
+    /* sun rising slowly */
+    var sunY = H*0.62 - Math.sin(t*0.08)*H*0.06;
+    var sx = W*0.70;
+    var glow = ctx.createRadialGradient(sx, sunY, 4, sx, sunY, H*0.9);
+    glow.addColorStop(0,"rgba(255,246,214,0.95)");
+    glow.addColorStop(0.18,"rgba(255,220,160,0.55)");
+    glow.addColorStop(1,"rgba(255,200,140,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(sx, sunY, H*0.9, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(sx, sunY, H*0.115, 0, Math.PI*2);
+    ctx.fillStyle = "#fff6d8"; ctx.fill();
+
+    /* clouds */
+    for (var c = 0; c < 4; c++){
+      var cx0 = ((c*0.27 + t*0.006) % 1.2) * W - W*0.1;
+      var cy0 = H*0.18 + c*H*0.10;
+      ctx.beginPath();
+      ctx.ellipse(cx0, cy0, W*0.10, H*0.035, 0, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(255,240,225,0.45)"; ctx.fill();
+    }
+
+    /* rooftops */
+    ctx.fillStyle = "#8a4f43";
+    var base = H*0.80;
+    var xs = 0, i = 0;
+    while (xs < W){
+      var w = W*0.10 + ((i*37) % 30);
+      var h = H*0.14 + ((i*53) % 34);
+      ctx.fillRect(xs, base - h, w, h);
+      /* window */
+      if (i % 3 === 0){
+        ctx.fillStyle = "rgba(255,226,160,0.85)";
+        ctx.fillRect(xs + w*0.35, base - h*0.6, w*0.22, h*0.26);
+        ctx.fillStyle = "#8a4f43";
+      }
+      xs += w + 4; i++;
+    }
+    ctx.fillStyle = "#6e3d34"; ctx.fillRect(0, base, W, H - base);
+
+    /* window sill with a cup (foreground, left) */
+    var cw = Math.min(W*0.05, 26), ch = cw*1.1;
+    var cupX = W*0.14, cupY = H*0.86;
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    ctx.fillRect(cupX - cw/2, cupY - ch, cw, ch);
+    ctx.beginPath();
+    ctx.arc(cupX, cupY - ch, cw*0.5, 0, Math.PI*2);
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.fill();
+    /* steam */
+    ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.lineWidth = 2;
+    for (var s = 0; s < 2; s++){
+      ctx.beginPath();
+      for (var k = 0; k <= 8; k++){
+        var yy = cupY - ch - 6 - k*7;
+        var xx = cupX + Math.sin(t*1.6 + k*0.6 + s*1.4) * 4 + (s ? 5 : -5);
+        k === 0 ? ctx.moveTo(xx, yy) : ctx.lineTo(xx, yy);
+      }
+      ctx.stroke();
+    }
+
+    /* birds */
+    ctx.strokeStyle = "rgba(60,36,24,0.55)"; ctx.lineWidth = 1.6;
+    for (var b = 0; b < 3; b++){
+      var bx = ((b*0.3 + t*0.02) % 1.1) * W;
+      var by = H*0.22 + b*H*0.05 + Math.sin(t*1.2 + b)*4;
+      ctx.beginPath();
+      ctx.moveTo(bx - 7, by);
+      ctx.quadraticCurveTo(bx - 3, by - 5, bx, by);
+      ctx.quadraticCurveTo(bx + 3, by - 5, bx + 7, by);
+      ctx.stroke();
+    }
+
+    var vig = ctx.createRadialGradient(W/2,H*0.5,H*0.35,W/2,H*0.5,H*1.05);
+    vig.addColorStop(0,"rgba(0,0,0,0)"); vig.addColorStop(1,"rgba(120,60,30,0.22)");
+    ctx.fillStyle = vig; ctx.fillRect(0,0,W,H);
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", function(){
+    cancelAnimationFrame(raf); size(); raf = requestAnimationFrame(draw);
+  });
+  size(); raf = requestAnimationFrame(draw);
+
+  /* test hook */
+  window.__sabah = {
+    state: state,
+    steps: STEPS.map(function(s){ return s.id; }),
+    durations: DURATIONS.map(function(d){ return d.per; }),
+    start: function(){ start(); return { step: state.step, left: state.left, running: state.running }; },
+    skip: function(){ nextStep(true); return { step: state.step, left: state.left }; },
+    tick: function(n){ for (var i = 0; i < (n||1); i++){ if (state.running) tick(); } return { step: state.step, left: state.left, running: state.running, finished: state.finished }; },
+    save: function(text){
+      document.getElementById("intentText").value = text;
+      document.getElementById("saveBtn").click();
+      return loadHistory();
+    },
+    history: loadHistory,
+    clearHistory: function(){ saveHistory([]); renderHistory(); return []; }
+  };
+
+  state.total = DURATIONS[state.dur].per;
+  state.left = state.total;
+  renderStep();
+  drawRing();
+  renderHistory();
+})();
+</script>
+</body>
+</html>
